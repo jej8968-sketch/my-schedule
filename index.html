@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일정 관리 (v1.1.7)</title>
+  <title>일정 관리 (v1.1.8)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -423,9 +423,9 @@
         <button
           type="button"
           id="open-anniversary-btn"
-          class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+          class="accent-btn rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm transition"
         >
-          관리 열기
+          등록/수정
         </button>
       </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
@@ -449,7 +449,7 @@
         </div>
       </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
-        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.7)</span>
+        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.8)</span>
         <button
           type="button"
           id="check-update-btn"
@@ -473,6 +473,13 @@
       </div>
       <form id="anniversary-form" class="flex flex-col gap-1.5 sm:flex-row">
         <input id="anniversary-date-input" type="date" class="theme-border w-full rounded-xl border px-2.5 py-2 text-xs outline-none sm:w-36" />
+        <select id="anniversary-repeat-input" aria-label="기념일 반복 주기" class="theme-border w-full rounded-xl border bg-white px-2 py-2 text-xs outline-none sm:w-24">
+          <option value="yearly">매년</option>
+          <option value="monthly">매월</option>
+          <option value="weekly">매주</option>
+          <option value="daily">매일</option>
+          <option value="none">반복 없음</option>
+        </select>
         <div class="flex min-w-0 flex-1 gap-1.5">
           <input id="anniversary-title-input" type="text" placeholder="기념일 이름" class="theme-border min-w-0 flex-1 rounded-xl border px-2.5 py-2 text-xs outline-none" />
           <button type="submit" id="anniversary-submit-btn" class="accent-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold">추가</button>
@@ -501,7 +508,7 @@
       const AUTO_LOCATION_KEY = 'korean_schedule_manager_auto_location_v1';
       const ALARM_PREV_DAY_KEY = 'korean_schedule_manager_alarm_prev_day_v1';
       const ALARM_SAME_DAY_KEY = 'korean_schedule_manager_alarm_same_day_v1';
-      const APP_VERSION = '1.1.7';
+      const APP_VERSION = '1.1.8';
 
       const THEMES = [
         { id: 'indigo',   label: '인디고',   icon: '📅', color: '#4f46e5' },
@@ -626,6 +633,7 @@
       const closeAnniversaryModalBtn = document.getElementById('close-anniversary-modal');
       const anniversaryForm = document.getElementById('anniversary-form');
       const anniversaryDateInput = document.getElementById('anniversary-date-input');
+      const anniversaryRepeatInput = document.getElementById('anniversary-repeat-input');
       const anniversaryTitleInput = document.getElementById('anniversary-title-input');
       const anniversarySubmitBtn = document.getElementById('anniversary-submit-btn');
       const anniversaryList = document.getElementById('anniversary-list');
@@ -945,10 +953,13 @@
           const resolveFromCoords = async (latitude, longitude) => {
             const mapUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
             try {
+              const controller = new AbortController();
+              const timer = setTimeout(() => controller.abort(), 5000);
               const res = await fetch(
                 `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=ko`,
-                { headers: { Accept: 'application/json' } }
+                { headers: { Accept: 'application/json' }, signal: controller.signal }
               );
+              clearTimeout(timer);
               const data = await res.json();
               resolve({
                 address: data.display_name || `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`,
@@ -957,6 +968,33 @@
             } catch (_) {
               resolve({ address: `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`, mapUrl });
             }
+          };
+
+          const mapBrowserGeoError = (err) => {
+            if (!err) return '위치 확인 실패';
+            if (err.code === 1) return '위치 권한 없음';
+            if (err.code === 2) return '위치 신호 없음';
+            if (err.code === 3) return '위치 확인 시간 초과';
+            return '위치 확인 실패';
+          };
+
+          const runBrowserFallback = () => {
+            if (!navigator.geolocation) {
+              resolve({ address: '위치 정보 미지원', mapUrl: '' });
+              return;
+            }
+            navigator.geolocation.getCurrentPosition(
+              (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
+              (err) => {
+                // 고정밀 GPS 실패 시 네트워크/기지국 기반 위치로 1회 재시도
+                navigator.geolocation.getCurrentPosition(
+                  (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
+                  (err2) => resolve({ address: mapBrowserGeoError(err2 || err), mapUrl: '' }),
+                  { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
+                );
+              },
+              { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+            );
           };
 
           const capGeo =
@@ -980,8 +1018,8 @@
                   }
                 }
                 const pos = await capGeo.getCurrentPosition({
-                  enableHighAccuracy: true,
-                  timeout: 10000,
+                  enableHighAccuracy: false,
+                  timeout: 12000,
                 });
                 const { latitude, longitude } = pos.coords || {};
                 if (typeof latitude === 'number' && typeof longitude === 'number') {
@@ -991,29 +1029,12 @@
               } catch (_) {
                 // 네이티브 플러그인 실패 시 브라우저 Geolocation으로 폴백
               }
-
-              if (!navigator.geolocation) {
-                resolve({ address: '위치 정보 미지원', mapUrl: '' });
-                return;
-              }
-              navigator.geolocation.getCurrentPosition(
-                (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
-                () => resolve({ address: '위치 권한 없음', mapUrl: '' }),
-                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-              );
+              runBrowserFallback();
             })();
             return;
           }
 
-          if (!navigator.geolocation) {
-            resolve({ address: '위치 정보 미지원', mapUrl: '' });
-            return;
-          }
-          navigator.geolocation.getCurrentPosition(
-            (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
-            () => resolve({ address: '위치 권한 없음', mapUrl: '' }),
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-          );
+          runBrowserFallback();
         });
       }
 
@@ -1204,7 +1225,20 @@
           const hasSchedule = dateSet.has(dateStr);
           const dayOfWeek = (firstDay + d - 1) % 7;
           const holidayName = HOLIDAYS_YMD[dateStr] || HOLIDAYS_MD[md] || '';
-          const anniv = anniversaries.find((a) => a.date && a.date.slice(5) === md);
+          const anniv = anniversaries.find((a) => {
+            if (!a.date) return false;
+            const repeat = a.repeat || 'yearly';
+            if (repeat === 'none') return a.date === dateStr;
+            if (repeat === 'daily') return dateStr >= a.date;
+            if (repeat === 'weekly') {
+              if (dateStr < a.date) return false;
+              const [ay, am, ad] = a.date.split('-').map(Number);
+              const aDay = new Date(ay, am - 1, ad).getDay();
+              return dayOfWeek === aDay;
+            }
+            if (repeat === 'monthly') return dateStr >= a.date && a.date.slice(8) === dd;
+            return dateStr >= a.date && a.date.slice(5) === md;
+          });
 
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -1323,7 +1357,8 @@
         anniversaries.forEach((a) => {
           const li = document.createElement('li');
           li.className = 'flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs';
-          li.innerHTML = `<span class="min-w-0 flex-1 break-words"><strong>${escapeHtml(a.title)}</strong> <span class="muted-text whitespace-nowrap">(${a.date})</span></span>`;
+          const repeatText = REPEAT_LABELS[a.repeat || 'yearly'] || '반복 없음';
+          li.innerHTML = `<span class="min-w-0 flex-1 break-words"><strong>${escapeHtml(a.title)}</strong> <span class="muted-text whitespace-nowrap">(${a.date} · ${repeatText})</span></span>`;
           const btns = document.createElement('div');
           btns.className = 'flex shrink-0 gap-1';
           const editBtn = document.createElement('button');
@@ -1333,6 +1368,7 @@
           editBtn.addEventListener('click', () => {
             editingAnniversaryId = a.id;
             anniversaryDateInput.value = a.date;
+            if (anniversaryRepeatInput) anniversaryRepeatInput.value = a.repeat || 'yearly';
             anniversaryTitleInput.value = a.title;
             anniversarySubmitBtn.textContent = '저장';
           });
@@ -1567,17 +1603,19 @@
       anniversaryForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const date = anniversaryDateInput.value;
+        const repeat = anniversaryRepeatInput ? anniversaryRepeatInput.value : 'yearly';
         const title = anniversaryTitleInput.value.trim();
         if (!date || !title) return;
         if (editingAnniversaryId) {
-          anniversaries = anniversaries.map((a) => (a.id === editingAnniversaryId ? { ...a, date, title } : a));
+          anniversaries = anniversaries.map((a) => (a.id === editingAnniversaryId ? { ...a, date, repeat, title } : a));
           editingAnniversaryId = null;
           anniversarySubmitBtn.textContent = '추가';
         } else {
-          anniversaries.push({ id: `${Date.now()}`, date, title });
+          anniversaries.push({ id: `${Date.now()}`, date, repeat, title });
         }
         saveAnniversaries();
         anniversaryDateInput.value = '';
+        if (anniversaryRepeatInput) anniversaryRepeatInput.value = 'yearly';
         anniversaryTitleInput.value = '';
         renderAnniversaries();
         renderCalendar();
