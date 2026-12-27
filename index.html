@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일정 관리 (v1.1.6)</title>
+  <title>일정 관리 (v1.1.7)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -385,7 +385,7 @@
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3 sm:p-4">
     <div class="modal-surface max-h-[88dvh] w-full max-w-md space-y-4 overflow-x-hidden overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 text-slate-900 shadow-xl sm:p-5">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold">설정 (v1.1.6)</h2>
+        <h2 class="text-base font-bold">설정</h2>
         <button type="button" id="close-settings-modal" class="rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100">
           닫기
         </button>
@@ -449,7 +449,7 @@
         </div>
       </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
-        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.6)</span>
+        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.7)</span>
         <button
           type="button"
           id="check-update-btn"
@@ -501,7 +501,7 @@
       const AUTO_LOCATION_KEY = 'korean_schedule_manager_auto_location_v1';
       const ALARM_PREV_DAY_KEY = 'korean_schedule_manager_alarm_prev_day_v1';
       const ALARM_SAME_DAY_KEY = 'korean_schedule_manager_alarm_same_day_v1';
-      const APP_VERSION = '1.1.6';
+      const APP_VERSION = '1.1.7';
 
       const THEMES = [
         { id: 'indigo',   label: '인디고',   icon: '📅', color: '#4f46e5' },
@@ -814,104 +814,6 @@
         } catch (_) {}
       }
 
-      function saveAlarmSettings(settings) {
-        try { localStorage.setItem(ALARM_SETTINGS_KEY, JSON.stringify(settings)); } catch (_) {}
-      }
-
-      function loadSentAlarms() {
-        try {
-          const raw = localStorage.getItem(ALARM_SENT_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (_) {
-          return {};
-        }
-      }
-
-      function saveSentAlarms(sentMap) {
-        try { localStorage.setItem(ALARM_SENT_KEY, JSON.stringify(sentMap)); } catch (_) {}
-      }
-
-      function addDaysToDateStr(dateStr, days) {
-        const [y, m, d] = dateStr.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        dt.setDate(dt.getDate() + days);
-        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-      }
-
-      function updateAlarmPermissionStatus() {
-        if (!alarmPermissionStatus) return;
-        if (typeof Notification === 'undefined') {
-          alarmPermissionStatus.textContent = '이 기기/브라우저는 시스템 알림을 지원하지 않아 앱 내 메시지로 표시됩니다.';
-          return;
-        }
-        if (Notification.permission === 'granted') {
-          alarmPermissionStatus.textContent = '알림 권한: 허용됨';
-        } else if (Notification.permission === 'denied') {
-          alarmPermissionStatus.textContent = '알림 권한: 차단됨 (앱 설정에서 알림을 허용해 주세요)';
-        } else {
-          alarmPermissionStatus.textContent = '알람을 켜면 알림 권한을 요청합니다.';
-        }
-      }
-
-      function ensureNotificationPermission() {
-        if (typeof Notification === 'undefined') {
-          updateAlarmPermissionStatus();
-          return;
-        }
-        if (Notification.permission === 'default') {
-          Notification.requestPermission().then(() => updateAlarmPermissionStatus()).catch(() => {});
-        } else {
-          updateAlarmPermissionStatus();
-        }
-      }
-
-      function sendAlarmMessage(title, body) {
-        showToast(`${title} · ${body}`);
-        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-          try {
-            new Notification(title, { body });
-          } catch (_) {}
-        }
-      }
-
-      function checkAndTriggerAlarms() {
-        const settings = loadAlarmSettings();
-        if (!settings.prevDay9 && !settings.sameDay1) return;
-
-        const now = new Date();
-        const todayStr = getTodayDateString();
-        const hour = now.getHours();
-        const tomorrowStr = addDaysToDateStr(todayStr, 1);
-        const sent = loadSentAlarms();
-        let updated = false;
-
-        schedules.forEach((item) => {
-          if (item.completed || !item.date) return;
-
-          // 전일 오전 9시 알람
-          if (settings.prevDay9 && item.date === tomorrowStr && hour === 9) {
-            const key = `${item.id}_${todayStr}_prev9`;
-            if (!sent[key]) {
-              sendAlarmMessage('내일 일정 알림 (오전 9시)', `${item.title} · ${formatKoreanTime(item.time)}`);
-              sent[key] = true;
-              updated = true;
-            }
-          }
-
-          // 당일 오전 1시 알람
-          if (settings.sameDay1 && item.date === todayStr && hour === 1) {
-            const key = `${item.id}_${todayStr}_same1`;
-            if (!sent[key]) {
-              sendAlarmMessage('오늘 일정 알림 (오전 1시)', `${item.title} · ${formatKoreanTime(item.time)}`);
-              sent[key] = true;
-              updated = true;
-            }
-          }
-        });
-
-        if (updated) saveSentAlarms(sent);
-      }
-
       function sortSchedules(list) {
         return [...list].sort((a, b) => {
           if (a.completed !== b.completed) return a.completed ? 1 : -1;
@@ -1040,26 +942,77 @@
 
       function fetchCurrentLocationInfo() {
         return new Promise((resolve) => {
+          const resolveFromCoords = async (latitude, longitude) => {
+            const mapUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
+            try {
+              const res = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=ko`,
+                { headers: { Accept: 'application/json' } }
+              );
+              const data = await res.json();
+              resolve({
+                address: data.display_name || `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`,
+                mapUrl,
+              });
+            } catch (_) {
+              resolve({ address: `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`, mapUrl });
+            }
+          };
+
+          const capGeo =
+            window.Capacitor &&
+            window.Capacitor.Plugins &&
+            window.Capacitor.Plugins.Geolocation
+              ? window.Capacitor.Plugins.Geolocation
+              : null;
+
+          if (capGeo) {
+            (async () => {
+              try {
+                if (typeof capGeo.checkPermissions === 'function') {
+                  const perm = await capGeo.checkPermissions();
+                  if (perm.location !== 'granted' && typeof capGeo.requestPermissions === 'function') {
+                    const req = await capGeo.requestPermissions();
+                    if (req.location !== 'granted') {
+                      resolve({ address: '위치 권한 없음', mapUrl: '' });
+                      return;
+                    }
+                  }
+                }
+                const pos = await capGeo.getCurrentPosition({
+                  enableHighAccuracy: true,
+                  timeout: 10000,
+                });
+                const { latitude, longitude } = pos.coords || {};
+                if (typeof latitude === 'number' && typeof longitude === 'number') {
+                  await resolveFromCoords(latitude, longitude);
+                  return;
+                }
+              } catch (_) {
+                // 네이티브 플러그인 실패 시 브라우저 Geolocation으로 폴백
+              }
+
+              if (!navigator.geolocation) {
+                resolve({ address: '위치 정보 미지원', mapUrl: '' });
+                return;
+              }
+              navigator.geolocation.getCurrentPosition(
+                (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
+                () => resolve({ address: '위치 권한 없음', mapUrl: '' }),
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+              );
+            })();
+            return;
+          }
+
           if (!navigator.geolocation) {
             resolve({ address: '위치 정보 미지원', mapUrl: '' });
             return;
           }
           navigator.geolocation.getCurrentPosition(
-            async (pos) => {
-              const { latitude, longitude } = pos.coords;
-              const mapUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
-              try {
-                const res = await fetch(
-                  `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=ko`
-                );
-                const data = await res.json();
-                resolve({ address: data.display_name || `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`, mapUrl });
-              } catch (_) {
-                resolve({ address: `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`, mapUrl });
-              }
-            },
+            (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
             () => resolve({ address: '위치 권한 없음', mapUrl: '' }),
-            { timeout: 5000 }
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
           );
         });
       }
@@ -1457,7 +1410,10 @@
       });
 
       clearDateFilterBtn.addEventListener('click', () => {
+        const now = new Date();
         selectedDateStr = null;
+        calendarYear = now.getFullYear();
+        calendarMonth = now.getMonth();
         dateInput.value = getTodayDateString();
         renderCalendar();
         render();
