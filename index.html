@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일정 관리 (v1.1.5)</title>
+  <title>일정 관리 (v1.1.6)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -385,7 +385,7 @@
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3 sm:p-4">
     <div class="modal-surface max-h-[88dvh] w-full max-w-md space-y-4 overflow-x-hidden overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 text-slate-900 shadow-xl sm:p-5">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold">설정 (v1.1.5)</h2>
+        <h2 class="text-base font-bold">설정 (v1.1.6)</h2>
         <button type="button" id="close-settings-modal" class="rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100">
           닫기
         </button>
@@ -401,14 +401,31 @@
           <span id="auto-location-label" class="text-xs font-bold">켜짐</span>
         </label>
       </div>
+      <div class="space-y-2 border-t border-slate-100 pt-3">
+        <p class="text-xs font-semibold">알람 설정 (앱 종료 시에도 작동)</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs">전일 오전 9시 알림</span>
+          <label class="inline-flex cursor-pointer items-center gap-2">
+            <input type="checkbox" id="alarm-prev-day-toggle" class="h-4 w-4 accent-indigo-600" />
+            <span id="alarm-prev-day-label" class="text-xs font-bold">꺼짐</span>
+          </label>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs">당일 오전 1시 알림</span>
+          <label class="inline-flex cursor-pointer items-center gap-2">
+            <input type="checkbox" id="alarm-same-day-toggle" class="h-4 w-4 accent-indigo-600" />
+            <span id="alarm-same-day-label" class="text-xs font-bold">꺼짐</span>
+          </label>
+        </div>
+      </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
         <span class="text-xs font-semibold">기념일 관리</span>
         <button
           type="button"
           id="open-anniversary-btn"
-          class="accent-btn rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm transition"
+          class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
         >
-          기념일 관리
+          관리 열기
         </button>
       </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
@@ -417,14 +434,14 @@
           <button
             type="button"
             id="export-backup-btn"
-            class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100"
+            class="rounded-xl bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
           >
-            백업 저장
+            백업
           </button>
           <button
             type="button"
             id="import-backup-btn"
-            class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            class="rounded-xl bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
           >
             복원
           </button>
@@ -432,7 +449,7 @@
         </div>
       </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
-        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.5)</span>
+        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.6)</span>
         <button
           type="button"
           id="check-update-btn"
@@ -482,7 +499,9 @@
       const THEME_STORAGE_KEY = 'korean_schedule_manager_theme_v1';
       const ANNIVERSARY_STORAGE_KEY = 'korean_schedule_manager_anniversaries_v1';
       const AUTO_LOCATION_KEY = 'korean_schedule_manager_auto_location_v1';
-      const APP_VERSION = '1.1.5';
+      const ALARM_PREV_DAY_KEY = 'korean_schedule_manager_alarm_prev_day_v1';
+      const ALARM_SAME_DAY_KEY = 'korean_schedule_manager_alarm_same_day_v1';
+      const APP_VERSION = '1.1.6';
 
       const THEMES = [
         { id: 'indigo',   label: '인디고',   icon: '📅', color: '#4f46e5' },
@@ -592,6 +611,10 @@
       const themeButtonsContainer = document.getElementById('theme-buttons');
       const autoLocationToggle = document.getElementById('auto-location-toggle');
       const autoLocationLabel = document.getElementById('auto-location-label');
+      const alarmPrevDayToggle = document.getElementById('alarm-prev-day-toggle');
+      const alarmPrevDayLabel = document.getElementById('alarm-prev-day-label');
+      const alarmSameDayToggle = document.getElementById('alarm-same-day-toggle');
+      const alarmSameDayLabel = document.getElementById('alarm-same-day-label');
       const openAnniversaryBtn = document.getElementById('open-anniversary-btn');
       const exportBackupBtn = document.getElementById('export-backup-btn');
       const importBackupBtn = document.getElementById('import-backup-btn');
@@ -705,6 +728,190 @@
         }
       }
 
+      function isAlarmPrevDayEnabled() {
+        try { return localStorage.getItem(ALARM_PREV_DAY_KEY) === 'true'; } catch (_) { return false; }
+      }
+
+      function isAlarmSameDayEnabled() {
+        try { return localStorage.getItem(ALARM_SAME_DAY_KEY) === 'true'; } catch (_) { return false; }
+      }
+
+      function getCapacitorLocalNotifications() {
+        return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
+          ? window.Capacitor.Plugins.LocalNotifications
+          : null;
+      }
+
+      async function requestAlarmPermissionIfNeeded() {
+        const LN = getCapacitorLocalNotifications();
+        if (LN) {
+          try {
+            const perm = await LN.checkPermissions();
+            if (perm.display !== 'granted') {
+              const req = await LN.requestPermissions();
+              return req.display === 'granted';
+            }
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+        return false;
+      }
+
+      async function syncLocalNotifications() {
+        const LN = getCapacitorLocalNotifications();
+        if (!LN) return;
+        try {
+          const pending = await LN.getPending();
+          if (pending && Array.isArray(pending.notifications) && pending.notifications.length > 0) {
+            await LN.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) });
+          }
+
+          const prevOn = isAlarmPrevDayEnabled();
+          const sameOn = isAlarmSameDayEnabled();
+          if (!prevOn && !sameOn) return;
+
+          const allowed = await requestAlarmPermissionIfNeeded();
+          if (!allowed) return;
+
+          const now = Date.now();
+          const notifications = [];
+          let notifId = 1;
+
+          schedules.filter((s) => !s.completed && s.date).forEach((s) => {
+            const [y, m, d] = s.date.split('-').map(Number);
+            if (!y || !m || !d) return;
+
+            if (prevOn) {
+              const prevAt = new Date(y, m - 1, d - 1, 9, 0, 0);
+              if (prevAt.getTime() > now) {
+                notifications.push({
+                  id: notifId++,
+                  title: '내일 일정 알림',
+                  body: `${s.title} (${formatKoreanTime(s.time)})`,
+                  schedule: { at: prevAt },
+                });
+              }
+            }
+
+            if (sameOn) {
+              const sameAt = new Date(y, m - 1, d, 1, 0, 0);
+              if (sameAt.getTime() > now) {
+                notifications.push({
+                  id: notifId++,
+                  title: '오늘 일정 알림',
+                  body: `${s.title} (${formatKoreanTime(s.time)})`,
+                  schedule: { at: sameAt },
+                });
+              }
+            }
+          });
+
+          if (notifications.length > 0) {
+            await LN.schedule({ notifications });
+          }
+        } catch (_) {}
+      }
+
+      function saveAlarmSettings(settings) {
+        try { localStorage.setItem(ALARM_SETTINGS_KEY, JSON.stringify(settings)); } catch (_) {}
+      }
+
+      function loadSentAlarms() {
+        try {
+          const raw = localStorage.getItem(ALARM_SENT_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveSentAlarms(sentMap) {
+        try { localStorage.setItem(ALARM_SENT_KEY, JSON.stringify(sentMap)); } catch (_) {}
+      }
+
+      function addDaysToDateStr(dateStr, days) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + days);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      }
+
+      function updateAlarmPermissionStatus() {
+        if (!alarmPermissionStatus) return;
+        if (typeof Notification === 'undefined') {
+          alarmPermissionStatus.textContent = '이 기기/브라우저는 시스템 알림을 지원하지 않아 앱 내 메시지로 표시됩니다.';
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          alarmPermissionStatus.textContent = '알림 권한: 허용됨';
+        } else if (Notification.permission === 'denied') {
+          alarmPermissionStatus.textContent = '알림 권한: 차단됨 (앱 설정에서 알림을 허용해 주세요)';
+        } else {
+          alarmPermissionStatus.textContent = '알람을 켜면 알림 권한을 요청합니다.';
+        }
+      }
+
+      function ensureNotificationPermission() {
+        if (typeof Notification === 'undefined') {
+          updateAlarmPermissionStatus();
+          return;
+        }
+        if (Notification.permission === 'default') {
+          Notification.requestPermission().then(() => updateAlarmPermissionStatus()).catch(() => {});
+        } else {
+          updateAlarmPermissionStatus();
+        }
+      }
+
+      function sendAlarmMessage(title, body) {
+        showToast(`${title} · ${body}`);
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          try {
+            new Notification(title, { body });
+          } catch (_) {}
+        }
+      }
+
+      function checkAndTriggerAlarms() {
+        const settings = loadAlarmSettings();
+        if (!settings.prevDay9 && !settings.sameDay1) return;
+
+        const now = new Date();
+        const todayStr = getTodayDateString();
+        const hour = now.getHours();
+        const tomorrowStr = addDaysToDateStr(todayStr, 1);
+        const sent = loadSentAlarms();
+        let updated = false;
+
+        schedules.forEach((item) => {
+          if (item.completed || !item.date) return;
+
+          // 전일 오전 9시 알람
+          if (settings.prevDay9 && item.date === tomorrowStr && hour === 9) {
+            const key = `${item.id}_${todayStr}_prev9`;
+            if (!sent[key]) {
+              sendAlarmMessage('내일 일정 알림 (오전 9시)', `${item.title} · ${formatKoreanTime(item.time)}`);
+              sent[key] = true;
+              updated = true;
+            }
+          }
+
+          // 당일 오전 1시 알람
+          if (settings.sameDay1 && item.date === todayStr && hour === 1) {
+            const key = `${item.id}_${todayStr}_same1`;
+            if (!sent[key]) {
+              sendAlarmMessage('오늘 일정 알림 (오전 1시)', `${item.title} · ${formatKoreanTime(item.time)}`);
+              sent[key] = true;
+              updated = true;
+            }
+          }
+        });
+
+        if (updated) saveSentAlarms(sent);
+      }
+
       function sortSchedules(list) {
         return [...list].sort((a, b) => {
           if (a.completed !== b.completed) return a.completed ? 1 : -1;
@@ -724,6 +931,7 @@
       }
       function saveSchedules() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules)); } catch (_) {}
+        syncLocalNotifications();
       }
 
       function loadAnniversaries() {
@@ -1369,6 +1577,28 @@
         });
       }
 
+      if (alarmPrevDayToggle) {
+        alarmPrevDayToggle.addEventListener('change', async () => {
+          const enabled = alarmPrevDayToggle.checked;
+          if (enabled) await requestAlarmPermissionIfNeeded();
+          try { localStorage.setItem(ALARM_PREV_DAY_KEY, String(enabled)); } catch (_) {}
+          if (alarmPrevDayLabel) alarmPrevDayLabel.textContent = enabled ? '켜짐' : '꺼짐';
+          syncLocalNotifications();
+          showToast(`전일 오전 9시 알림이 ${enabled ? '켜졌' : '꺼졌'}습니다.`);
+        });
+      }
+
+      if (alarmSameDayToggle) {
+        alarmSameDayToggle.addEventListener('change', async () => {
+          const enabled = alarmSameDayToggle.checked;
+          if (enabled) await requestAlarmPermissionIfNeeded();
+          try { localStorage.setItem(ALARM_SAME_DAY_KEY, String(enabled)); } catch (_) {}
+          if (alarmSameDayLabel) alarmSameDayLabel.textContent = enabled ? '켜짐' : '꺼짐';
+          syncLocalNotifications();
+          showToast(`당일 오전 1시 알림이 ${enabled ? '켜졌' : '꺼졌'}습니다.`);
+        });
+      }
+
       openAnniversaryBtn.addEventListener('click', () => {
         renderAnniversaries();
         anniversaryModal.classList.remove('hidden');
@@ -1496,12 +1726,19 @@
       const locOn = isAutoLocationEnabled();
       if (autoLocationToggle) autoLocationToggle.checked = locOn;
       if (autoLocationLabel) autoLocationLabel.textContent = locOn ? '켜짐' : '꺼짐';
+      const prevAlarmOn = isAlarmPrevDayEnabled();
+      if (alarmPrevDayToggle) alarmPrevDayToggle.checked = prevAlarmOn;
+      if (alarmPrevDayLabel) alarmPrevDayLabel.textContent = prevAlarmOn ? '켜짐' : '꺼짐';
+      const sameAlarmOn = isAlarmSameDayEnabled();
+      if (alarmSameDayToggle) alarmSameDayToggle.checked = sameAlarmOn;
+      if (alarmSameDayLabel) alarmSameDayLabel.textContent = sameAlarmOn ? '켜짐' : '꺼짐';
       initTimeSelects();
       dateInput.value = getTodayDateString();
       schedules = loadSchedules();
       anniversaries = loadAnniversaries();
       renderCalendar();
       render();
+      syncLocalNotifications();
     })();
   </script>
 </body>
