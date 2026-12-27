@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일정 관리 (v1.1.8)</title>
+  <title>일정 관리 (v1.1.9)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +12,7 @@
     :root {
       --bg-page: #f1f5ff;
       --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --accent: #4f46e5;
@@ -19,21 +20,21 @@
       --border-soft: #e2e8f0;
     }
 
-    body[data-theme="indigo"]   { --bg-page: #eef2ff; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #4f46e5; --accent-hover: #4338ca; --border-soft: #c7d2fe; }
-    body[data-theme="sky"]      { --bg-page: #f0f9ff; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #0284c7; --accent-hover: #0369a1; --border-soft: #bae6fd; }
-    body[data-theme="emerald"]  { --bg-page: #ecfdf5; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #059669; --accent-hover: #047857; --border-soft: #a7f3d0; }
-    body[data-theme="rose"]     { --bg-page: #fff1f2; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #e11d48; --accent-hover: #be123c; --border-soft: #fecdd3; }
-    body[data-theme="amber"]    { --bg-page: #fffbeb; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #d97706; --accent-hover: #b45309; --border-soft: #fde68a; }
-    body[data-theme="purple"]   { --bg-page: #faf5ff; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #9333ea; --accent-hover: #7e22ce; --border-soft: #e9d5ff; }
-    body[data-theme="teal"]     { --bg-page: #f0fdfa; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #0d9488; --accent-hover: #0f766e; --border-soft: #99f6e4; }
-    body[data-theme="pink"]     { --bg-page: #fdf2f8; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #db2777; --accent-hover: #be185d; --border-soft: #fbcfe8; }
-    body[data-theme="peach"]    { --bg-page: #fff7ed; --bg-card: #ffffff; --text-main: #431407; --text-muted: #9a3412; --accent: #ea580c; --accent-hover: #c2410c; --border-soft: #fed7aa; }
-    body[data-theme="mint"]     { --bg-page: #f0fdfa; --bg-card: #ffffff; --text-main: #042f2e; --text-muted: #0f766e; --accent: #10b981; --accent-hover: #059669; --border-soft: #a7f3d0; }
-    body[data-theme="lavender"] { --bg-page: #f5f3ff; --bg-card: #ffffff; --text-main: #2e1065; --text-muted: #6d28d9; --accent: #7c3aed; --accent-hover: #6d28d9; --border-soft: #ddd6fe; }
-    body[data-theme="navy"]     { --bg-page: #f1f5f9; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569; --accent: #1e3a8a; --accent-hover: #1e40af; --border-soft: #cbd5e1; }
-    body[data-theme="espresso"] { --bg-page: #faf7f5; --bg-card: #ffffff; --text-main: #292524; --text-muted: #78716c; --accent: #78350f; --accent-hover: #5c280b; --border-soft: #e7e5e4; }
-    body[data-theme="slate"]    { --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --accent: #334155; --accent-hover: #1e293b; --border-soft: #cbd5e1; }
-    body[data-theme="dark"]     { --bg-page: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --accent: #818cf8; --accent-hover: #6366f1; --border-soft: #334155; }
+    body[data-theme="indigo"]   { --bg-page: #eef2ff; --bg-card: #ffffff; --bg-soft: #e0e7ff; --text-main: #0f172a; --text-muted: #64748b; --accent: #4f46e5; --accent-hover: #4338ca; --border-soft: #c7d2fe; }
+    body[data-theme="sky"]      { --bg-page: #f0f9ff; --bg-card: #ffffff; --bg-soft: #e0f2fe; --text-main: #0f172a; --text-muted: #64748b; --accent: #0284c7; --accent-hover: #0369a1; --border-soft: #bae6fd; }
+    body[data-theme="emerald"]  { --bg-page: #ecfdf5; --bg-card: #ffffff; --bg-soft: #d1fae5; --text-main: #0f172a; --text-muted: #64748b; --accent: #059669; --accent-hover: #047857; --border-soft: #a7f3d0; }
+    body[data-theme="rose"]     { --bg-page: #fff1f2; --bg-card: #ffffff; --bg-soft: #ffe4e6; --text-main: #0f172a; --text-muted: #64748b; --accent: #e11d48; --accent-hover: #be123c; --border-soft: #fecdd3; }
+    body[data-theme="amber"]    { --bg-page: #fffbeb; --bg-card: #ffffff; --bg-soft: #fef3c7; --text-main: #0f172a; --text-muted: #64748b; --accent: #d97706; --accent-hover: #b45309; --border-soft: #fde68a; }
+    body[data-theme="purple"]   { --bg-page: #faf5ff; --bg-card: #ffffff; --bg-soft: #f3e8ff; --text-main: #0f172a; --text-muted: #64748b; --accent: #9333ea; --accent-hover: #7e22ce; --border-soft: #e9d5ff; }
+    body[data-theme="teal"]     { --bg-page: #f0fdfa; --bg-card: #ffffff; --bg-soft: #ccfbf1; --text-main: #0f172a; --text-muted: #64748b; --accent: #0d9488; --accent-hover: #0f766e; --border-soft: #99f6e4; }
+    body[data-theme="pink"]     { --bg-page: #fdf2f8; --bg-card: #ffffff; --bg-soft: #fce7f3; --text-main: #0f172a; --text-muted: #64748b; --accent: #db2777; --accent-hover: #be185d; --border-soft: #fbcfe8; }
+    body[data-theme="peach"]    { --bg-page: #fff7ed; --bg-card: #ffffff; --bg-soft: #ffedd5; --text-main: #431407; --text-muted: #9a3412; --accent: #ea580c; --accent-hover: #c2410c; --border-soft: #fed7aa; }
+    body[data-theme="mint"]     { --bg-page: #f0fdfa; --bg-card: #ffffff; --bg-soft: #ccfbf1; --text-main: #042f2e; --text-muted: #0f766e; --accent: #10b981; --accent-hover: #059669; --border-soft: #a7f3d0; }
+    body[data-theme="lavender"] { --bg-page: #f5f3ff; --bg-card: #ffffff; --bg-soft: #ede9fe; --text-main: #2e1065; --text-muted: #6d28d9; --accent: #7c3aed; --accent-hover: #6d28d9; --border-soft: #ddd6fe; }
+    body[data-theme="navy"]     { --bg-page: #f1f5f9; --bg-card: #ffffff; --bg-soft: #e2e8f0; --text-main: #0f172a; --text-muted: #475569; --accent: #1e3a8a; --accent-hover: #1e40af; --border-soft: #cbd5e1; }
+    body[data-theme="espresso"] { --bg-page: #faf7f5; --bg-card: #ffffff; --bg-soft: #f5f0eb; --text-main: #292524; --text-muted: #78716c; --accent: #78350f; --accent-hover: #5c280b; --border-soft: #e7e5e4; }
+    body[data-theme="slate"]    { --bg-page: #f8fafc; --bg-card: #ffffff; --bg-soft: #e2e8f0; --text-main: #0f172a; --text-muted: #64748b; --accent: #334155; --accent-hover: #1e293b; --border-soft: #cbd5e1; }
+    body[data-theme="dark"]     { --bg-page: #0f172a; --bg-card: #1e293b; --bg-soft: #334155; --text-main: #f8fafc; --text-muted: #94a3b8; --accent: #818cf8; --accent-hover: #6366f1; --border-soft: #334155; }
 
     html, body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
@@ -65,6 +66,14 @@
       background-color: var(--accent-hover);
     }
 
+    .soft-btn {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+    }
+    .soft-btn:hover {
+      filter: brightness(0.95);
+    }
+
     .muted-text {
       color: var(--text-muted);
     }
@@ -88,12 +97,41 @@
       color: var(--accent);
     }
 
+    /* 다크 테마 일괄 보강 */
     body[data-theme="dark"] input,
     body[data-theme="dark"] select,
     body[data-theme="dark"] textarea {
       background-color: #0f172a !important;
       color: #f8fafc !important;
       border-color: #475569 !important;
+      color-scheme: dark;
+    }
+    body:not([data-theme="dark"]) input[type="date"],
+    body:not([data-theme="dark"]) input[type="time"] {
+      color-scheme: light;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.85;
+      padding: 2px;
+      border-radius: 4px;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    input[type="time"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+    body[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+    body[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+      background-color: #a5b4fc;
+      border-radius: 0.375rem;
+      padding: 3px;
+      filter: none;
+      opacity: 1;
+    }
+    body[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    body[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator:hover {
+      background-color: #c7d2fe;
     }
     body[data-theme="dark"] input::placeholder,
     body[data-theme="dark"] textarea::placeholder {
@@ -115,12 +153,48 @@
     }
     body[data-theme="dark"] .text-slate-600,
     body[data-theme="dark"] .text-slate-500 {
-      color: #94a3b8 !important;
+      color: #cbd5e1 !important;
+    }
+    body[data-theme="dark"] .bg-slate-100,
+    body[data-theme="dark"] .bg-slate-200 {
+      background-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    body[data-theme="dark"] .hover\:bg-slate-100:hover,
+    body[data-theme="dark"] .hover\:bg-slate-200:hover {
+      background-color: #475569 !important;
+    }
+    body[data-theme="dark"] #export-backup-btn,
+    body[data-theme="dark"] #import-backup-btn,
+    body[data-theme="dark"] #today-month-btn,
+    body[data-theme="dark"] #search-clear-btn,
+    body[data-theme="dark"] #clear-date-filter-btn,
+    body[data-theme="dark"] .anniv-edit-btn {
+      background-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    body[data-theme="dark"] #export-backup-btn:hover,
+    body[data-theme="dark"] #import-backup-btn:hover,
+    body[data-theme="dark"] #today-month-btn:hover,
+    body[data-theme="dark"] #search-clear-btn:hover,
+    body[data-theme="dark"] #clear-date-filter-btn:hover,
+    body[data-theme="dark"] .anniv-edit-btn:hover {
+      background-color: #475569 !important;
+    }
+    body[data-theme="dark"] .border-slate-100,
+    body[data-theme="dark"] .border-slate-200 {
+      border-color: #334155 !important;
+    }
+    body[data-theme="dark"] #completed-actions-bar {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    body[data-theme="dark"] #completed-actions-bar span {
+      color: #6ee7b7 !important;
     }
   </style>
 </head>
 <body data-theme="indigo" class="antialiased">
-  <div class="safe-area-container mx-auto w-full max-w-md px-3 py-3 sm:py-6">
+  <div class="safe-area-container mx-auto w-full max-w-md px-3 py-3 pb-24 sm:py-6 sm:pb-24">
     <!-- 상단 헤더 -->
     <header class="mb-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -133,6 +207,14 @@
         <h1 class="text-lg font-extrabold tracking-tight">일정 관리</h1>
       </div>
       <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          id="header-add-btn"
+          class="accent-btn rounded-xl px-2.5 py-1.5 text-xs font-bold shadow-sm transition hover:opacity-90"
+          aria-label="일정 등록 폼 열기"
+        >
+          + 일정등록
+        </button>
         <button
           type="button"
           id="open-search-btn"
@@ -153,8 +235,18 @@
 
     <!-- 메인 뷰 -->
     <div id="main-view" class="space-y-3">
-      <!-- 일정 추가 폼 카드 -->
-      <section class="app-card p-3">
+      <!-- 일정 추가 폼 카드 (평소 접힘, 우측 하단 + 버튼으로 토글) -->
+      <section id="schedule-form-card" class="app-card hidden p-3">
+        <div class="mb-2 flex items-center justify-between">
+          <h2 class="text-xs font-extrabold">새 일정 등록</h2>
+          <button
+            type="button"
+            id="close-form-card-btn"
+            class="muted-text rounded-lg px-2 py-0.5 text-[11px] font-bold hover:bg-slate-100"
+          >
+            접기
+          </button>
+        </div>
         <form id="schedule-form" class="space-y-2">
           <input
             type="text"
@@ -181,17 +273,13 @@
             ></select>
           </div>
           <div class="grid grid-cols-3 gap-1.5">
-            <select
-              id="repeat-input"
-              aria-label="반복 주기"
-              class="theme-border col-span-1 rounded-xl border bg-white px-2 py-2 text-xs font-medium outline-none"
-            >
-              <option value="none">반복 없음</option>
-              <option value="daily">매일</option>
-              <option value="weekly">매주</option>
-              <option value="monthly">매월</option>
-              <option value="yearly">매년</option>
-            </select>
+            <input
+              type="text"
+              id="place-input"
+              placeholder="장소 (예: 강남역, 카페)"
+              maxlength="80"
+              class="theme-border col-span-1 rounded-xl border px-2.5 py-2 text-xs font-medium outline-none"
+            />
             <input
               type="text"
               id="memo-input"
@@ -270,6 +358,10 @@
             <span class="text-sky-500">토</span>
           </div>
           <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+          <div class="muted-text mt-2 flex items-center justify-end gap-3 text-[10px] font-semibold">
+            <span class="inline-flex items-center gap-1"><span class="theme-dot inline-block h-1.5 w-1.5 rounded-full"></span>진행 중</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full border border-slate-400"></span>완료</span>
+          </div>
         </div>
       </section>
     </div>
@@ -281,7 +373,7 @@
           <input
             type="text"
             id="search-keyword-input"
-            placeholder="제목, 메모, 참여자 검색"
+            placeholder="제목, 장소, 메모, 참여자 검색"
             class="theme-border flex-1 rounded-xl border px-3 py-2 text-xs font-medium outline-none"
           />
           <button
@@ -329,28 +421,45 @@
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label for="detail-title-input" class="mb-1 block font-semibold">일정 제목</label>
-          <input id="detail-title-input" type="text" class="theme-border w-full rounded-xl border px-3 py-2 text-sm font-medium outline-none" />
+          <label for="detail-title-input" class="mb-1 block font-semibold">제목</label>
+          <input id="detail-title-input" type="text" maxlength="80" class="theme-border w-full rounded-xl border px-3 py-2 font-medium outline-none" />
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-1.5">
           <div>
             <label for="detail-date-input" class="mb-1 block font-semibold">날짜</label>
-            <input id="detail-date-input" type="date" class="theme-border w-full rounded-xl border px-2 py-2 outline-none" />
+            <input id="detail-date-input" type="date" class="theme-border w-full rounded-xl border px-2.5 py-2 outline-none" />
           </div>
           <div>
-            <label for="detail-time-input" class="mb-1 block font-semibold">시간</label>
-            <input id="detail-time-input" type="time" class="theme-border w-full rounded-xl border px-2 py-2 outline-none" />
+            <label class="mb-1 block font-semibold">시간</label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select id="detail-hour-input" aria-label="상세 시" class="theme-border w-full rounded-xl border bg-white px-2 py-2 outline-none"></select>
+              <select id="detail-minute-input" aria-label="상세 분" class="theme-border w-full rounded-xl border bg-white px-2 py-2 outline-none"></select>
+            </div>
           </div>
         </div>
         <div>
-          <label for="detail-repeat-input" class="mb-1 block font-semibold">반복 주기</label>
-          <select id="detail-repeat-input" class="theme-border w-full rounded-xl border bg-white px-2 py-2 outline-none">
-            <option value="none">반복 없음</option>
-            <option value="daily">매일</option>
-            <option value="weekly">매주</option>
-            <option value="monthly">매월</option>
-            <option value="yearly">매년</option>
-          </select>
+          <label for="detail-place-input" class="mb-1 block font-semibold">장소</label>
+          <div class="flex items-center gap-1.5">
+            <input id="detail-place-input" type="text" placeholder="예: 강남역 2번 출구, 회의실 A" class="theme-border min-w-0 flex-1 rounded-xl border px-3 py-2 outline-none" />
+            <button
+              type="button"
+              id="detail-place-kakao-btn"
+              title="카카오맵에서 검색"
+              aria-label="카카오맵에서 장소 검색"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-xs font-extrabold text-slate-900 shadow-sm transition hover:bg-amber-500"
+            >
+              K
+            </button>
+            <button
+              type="button"
+              id="detail-place-naver-btn"
+              title="네이버지도에서 검색"
+              aria-label="네이버지도에서 장소 검색"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-600"
+            >
+              N
+            </button>
+          </div>
         </div>
         <div>
           <label for="detail-memo-input" class="mb-1 block font-semibold">메모</label>
@@ -373,6 +482,14 @@
           <button type="button" id="save-detail-btn" class="accent-btn flex-1 rounded-xl py-2.5 text-xs font-bold shadow-sm transition">
             저장
           </button>
+          <a
+            id="detail-google-cal-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-xl bg-blue-50 px-3 py-2.5 text-xs font-bold text-blue-700 hover:bg-blue-100"
+          >
+            구글캘린더
+          </a>
           <button type="button" id="delete-detail-btn" class="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-100">
             삭제
           </button>
@@ -417,6 +534,15 @@
             <span id="alarm-same-day-label" class="text-xs font-bold">꺼짐</span>
           </label>
         </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs">일정 시간 전 알림</span>
+          <select id="alarm-before-minutes-select" aria-label="일정 시간 전 알림" class="theme-border rounded-xl border bg-white px-2.5 py-1 text-xs font-bold outline-none">
+            <option value="0">꺼짐</option>
+            <option value="10">10분 전</option>
+            <option value="30">30분 전</option>
+            <option value="60">1시간 전</option>
+          </select>
+        </div>
       </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
         <span class="text-xs font-semibold">기념일 관리</span>
@@ -434,22 +560,22 @@
           <button
             type="button"
             id="export-backup-btn"
-            class="rounded-xl bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+            class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200"
           >
             백업
           </button>
           <button
             type="button"
             id="import-backup-btn"
-            class="rounded-xl bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+            class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200"
           >
             복원
           </button>
-          <input type="file" id="import-backup-file" accept=".json,application/json" class="hidden" />
+          <input type="file" id="import-backup-file" accept=".json" class="hidden" />
         </div>
       </div>
       <div class="flex items-center justify-between border-t border-slate-100 pt-3">
-        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.8)</span>
+        <span class="text-xs font-semibold">버전 확인 (현재 v1.1.9)</span>
         <button
           type="button"
           id="check-update-btn"
@@ -508,8 +634,8 @@
       const AUTO_LOCATION_KEY = 'korean_schedule_manager_auto_location_v1';
       const ALARM_PREV_DAY_KEY = 'korean_schedule_manager_alarm_prev_day_v1';
       const ALARM_SAME_DAY_KEY = 'korean_schedule_manager_alarm_same_day_v1';
-      const APP_VERSION = '1.1.8';
-
+      const ALARM_BEFORE_MIN_KEY = 'korean_schedule_manager_alarm_before_min_v1';
+      const APP_VERSION = '1.1.9';
       const THEMES = [
         { id: 'indigo',   label: '인디고',   icon: '📅', color: '#4f46e5' },
         { id: 'sky',      label: '스카이',   icon: '☁️', color: '#0284c7' },
@@ -559,13 +685,16 @@
       const searchView = document.getElementById('search-view');
       const openSearchBtn = document.getElementById('open-search-btn');
       const openSettingsBtn = document.getElementById('open-settings-btn');
+      const scheduleFormCard = document.getElementById('schedule-form-card');
+      const closeFormCardBtn = document.getElementById('close-form-card-btn');
+      const headerAddBtn = document.getElementById('header-add-btn');
 
       const form = document.getElementById('schedule-form');
       const titleInput = document.getElementById('title-input');
       const dateInput = document.getElementById('date-input');
       const hourInput = document.getElementById('hour-input');
       const minuteInput = document.getElementById('minute-input');
-      const repeatInput = document.getElementById('repeat-input');
+      const placeInput = document.getElementById('place-input');
       const memoInput = document.getElementById('memo-input');
       const formError = document.getElementById('form-error');
 
@@ -602,14 +731,18 @@
       const closeDetailModalBtn = document.getElementById('close-detail-modal');
       const detailTitleInput = document.getElementById('detail-title-input');
       const detailDateInput = document.getElementById('detail-date-input');
-      const detailTimeInput = document.getElementById('detail-time-input');
-      const detailRepeatInput = document.getElementById('detail-repeat-input');
+      const detailHourInput = document.getElementById('detail-hour-input');
+      const detailMinuteInput = document.getElementById('detail-minute-input');
+      const detailPlaceInput = document.getElementById('detail-place-input');
+      const detailPlaceKakaoBtn = document.getElementById('detail-place-kakao-btn');
+      const detailPlaceNaverBtn = document.getElementById('detail-place-naver-btn');
       const detailMemoInput = document.getElementById('detail-memo-input');
       const detailParticipantsInput = document.getElementById('detail-participants-input');
       const detailLocationText = document.getElementById('detail-location-text');
       const detailGoogleMapLink = document.getElementById('detail-google-map-link');
       const detailKakaoMapLink = document.getElementById('detail-kakao-map-link');
       const detailNaverMapLink = document.getElementById('detail-naver-map-link');
+      const detailGoogleCalLink = document.getElementById('detail-google-cal-link');
       const saveDetailBtn = document.getElementById('save-detail-btn');
       const deleteDetailBtn = document.getElementById('delete-detail-btn');
 
@@ -622,6 +755,7 @@
       const alarmPrevDayLabel = document.getElementById('alarm-prev-day-label');
       const alarmSameDayToggle = document.getElementById('alarm-same-day-toggle');
       const alarmSameDayLabel = document.getElementById('alarm-same-day-label');
+      const alarmBeforeMinutesSelect = document.getElementById('alarm-before-minutes-select');
       const openAnniversaryBtn = document.getElementById('open-anniversary-btn');
       const exportBackupBtn = document.getElementById('export-backup-btn');
       const importBackupBtn = document.getElementById('import-backup-btn');
@@ -652,8 +786,22 @@
       let calendarYear = new Date().getFullYear();
       let calendarMonth = new Date().getMonth();
       let isCalendarCollapsed = false;
+      let isFormOpen = false;
       let undoCallback = null;
       let toastTimer = null;
+
+      function setFormOpen(open) {
+        isFormOpen = Boolean(open);
+        if (scheduleFormCard) scheduleFormCard.classList.toggle('hidden', !isFormOpen);
+        if (headerAddBtn) {
+          headerAddBtn.textContent = isFormOpen ? '닫기' : '+ 일정등록';
+          headerAddBtn.setAttribute('aria-label', isFormOpen ? '일정 등록 폼 닫기' : '일정 등록 폼 열기');
+        }
+        if (isFormOpen) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => titleInput && titleInput.focus(), 120);
+        }
+      }
 
       function getTodayDateString() {
         const now = new Date();
@@ -699,6 +847,15 @@
         }[ch]));
       }
 
+      function formatToKoreanAddressOrder(rawAddr) {
+        if (!rawAddr || /^(위치 정보|위치 확인|위치 권한|위치 저장 꺼짐)/.test(rawAddr)) return '';
+        const parts = String(rawAddr)
+          .split(',')
+          .map((s) => s.trim())
+          .filter((s) => s && !/^(대한민국|South Korea|\d{5})$/i.test(s));
+        return parts.reverse().join(' ');
+      }
+
       function highlightText(text, query) {
         const safe = escapeHtml(text);
         if (!query || !query.trim()) return safe;
@@ -706,15 +863,29 @@
         return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="rounded bg-amber-200 px-0.5 text-slate-900">$1</mark>');
       }
 
-      function getNextRepeatDate(dateStr, repeat) {
-        const [y, m, d] = dateStr.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        if (repeat === 'daily') dt.setDate(dt.getDate() + 1);
-        else if (repeat === 'weekly') dt.setDate(dt.getDate() + 7);
-        else if (repeat === 'monthly') dt.setMonth(dt.getMonth() + 1);
-        else if (repeat === 'yearly') dt.setFullYear(dt.getFullYear() + 1);
-        else return null;
-        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      function buildGoogleCalendarUrl(item) {
+        if (!item || !item.date) return '#';
+        const dateCompact = item.date.replace(/-/g, '');
+        const [hh, mm] = (item.time || '09:00').split(':').map(Number);
+        const startDt = new Date(
+          Number(item.date.slice(0, 4)),
+          Number(item.date.slice(5, 7)) - 1,
+          Number(item.date.slice(8, 10)),
+          Number.isFinite(hh) ? hh : 9,
+          Number.isFinite(mm) ? mm : 0
+        );
+        const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+        const fmt = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+        const dates = item.time ? `${fmt(startDt)}/${fmt(endDt)}` : `${dateCompact}/${dateCompact}`;
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: item.title || '일정',
+          dates,
+          details: item.memo || '',
+          location: item.place || item.locationAddress || '',
+        });
+        return `https://calendar.google.com/calendar/render?${params.toString()}`;
       }
 
       function getDDayBadge(dateStr, completed) {
@@ -744,91 +915,13 @@
         try { return localStorage.getItem(ALARM_SAME_DAY_KEY) === 'true'; } catch (_) { return false; }
       }
 
-      function getCapacitorLocalNotifications() {
-        return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
-          ? window.Capacitor.Plugins.LocalNotifications
-          : null;
-      }
-
-      async function requestAlarmPermissionIfNeeded() {
-        const LN = getCapacitorLocalNotifications();
-        if (LN) {
-          try {
-            const perm = await LN.checkPermissions();
-            if (perm.display !== 'granted') {
-              const req = await LN.requestPermissions();
-              return req.display === 'granted';
-            }
-            return true;
-          } catch (_) {
-            return false;
-          }
-        }
-        return false;
-      }
-
-      async function syncLocalNotifications() {
-        const LN = getCapacitorLocalNotifications();
-        if (!LN) return;
+      function getAlarmBeforeMinutes() {
         try {
-          const pending = await LN.getPending();
-          if (pending && Array.isArray(pending.notifications) && pending.notifications.length > 0) {
-            await LN.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) });
-          }
-
-          const prevOn = isAlarmPrevDayEnabled();
-          const sameOn = isAlarmSameDayEnabled();
-          if (!prevOn && !sameOn) return;
-
-          const allowed = await requestAlarmPermissionIfNeeded();
-          if (!allowed) return;
-
-          const now = Date.now();
-          const notifications = [];
-          let notifId = 1;
-
-          schedules.filter((s) => !s.completed && s.date).forEach((s) => {
-            const [y, m, d] = s.date.split('-').map(Number);
-            if (!y || !m || !d) return;
-
-            if (prevOn) {
-              const prevAt = new Date(y, m - 1, d - 1, 9, 0, 0);
-              if (prevAt.getTime() > now) {
-                notifications.push({
-                  id: notifId++,
-                  title: '내일 일정 알림',
-                  body: `${s.title} (${formatKoreanTime(s.time)})`,
-                  schedule: { at: prevAt },
-                });
-              }
-            }
-
-            if (sameOn) {
-              const sameAt = new Date(y, m - 1, d, 1, 0, 0);
-              if (sameAt.getTime() > now) {
-                notifications.push({
-                  id: notifId++,
-                  title: '오늘 일정 알림',
-                  body: `${s.title} (${formatKoreanTime(s.time)})`,
-                  schedule: { at: sameAt },
-                });
-              }
-            }
-          });
-
-          if (notifications.length > 0) {
-            await LN.schedule({ notifications });
-          }
-        } catch (_) {}
-      }
-
-      function sortSchedules(list) {
-        return [...list].sort((a, b) => {
-          if (a.completed !== b.completed) return a.completed ? 1 : -1;
-          const dtA = `${a.date || '9999-99-99'} ${a.time || '23:59'}`;
-          const dtB = `${b.date || '9999-99-99'} ${b.time || '23:59'}`;
-          return dtA.localeCompare(dtB);
-        });
+          const val = Number(localStorage.getItem(ALARM_BEFORE_MIN_KEY) || '0');
+          return [0, 10, 30, 60].includes(val) ? val : 0;
+        } catch (_) {
+          return 0;
+        }
       }
 
       function loadSchedules() {
@@ -839,6 +932,7 @@
           return [];
         }
       }
+
       function saveSchedules() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules)); } catch (_) {}
         syncLocalNotifications();
@@ -903,49 +997,138 @@
 
       function initTimeSelects() {
         hourInput.innerHTML = '';
+        if (detailHourInput) detailHourInput.innerHTML = '';
         for (let h = 0; h < 24; h++) {
+          const val = String(h).padStart(2, '0');
+          const label = `${val}시`;
           const opt = document.createElement('option');
-          opt.value = String(h).padStart(2, '0');
-          opt.textContent = `${String(h).padStart(2, '0')}시`;
+          opt.value = val;
+          opt.textContent = label;
           hourInput.appendChild(opt);
+          if (detailHourInput) {
+            const dOpt = document.createElement('option');
+            dOpt.value = val;
+            dOpt.textContent = label;
+            detailHourInput.appendChild(dOpt);
+          }
         }
         minuteInput.innerHTML = '';
-        for (let m = 0; m < 60; m += 5) {
+        if (detailMinuteInput) detailMinuteInput.innerHTML = '';
+        for (let m = 0; m < 60; m += 10) {
+          const val = String(m).padStart(2, '0');
+          const label = `${val}분`;
           const opt = document.createElement('option');
-          opt.value = String(m).padStart(2, '0');
-          opt.textContent = `${String(m).padStart(2, '0')}분`;
+          opt.value = val;
+          opt.textContent = label;
           minuteInput.appendChild(opt);
+          if (detailMinuteInput) {
+            const dOpt = document.createElement('option');
+            dOpt.value = val;
+            dOpt.textContent = label;
+            detailMinuteInput.appendChild(dOpt);
+          }
         }
-        hourInput.value = '09';
-        minuteInput.value = '00';
       }
 
-      function updateFilterButtons() {
-        filterButtons.forEach((btn) => {
-          const active = btn.dataset.filter === currentFilter;
-          btn.classList.toggle('accent-btn', active);
-          btn.classList.toggle('shadow-sm', active);
-        });
+      async function requestAlarmPermissionIfNeeded() {
+        const capNotif =
+          window.Capacitor &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.LocalNotifications
+            ? window.Capacitor.Plugins.LocalNotifications
+            : null;
+        if (!capNotif) return false;
+        try {
+          if (typeof capNotif.checkPermissions === 'function') {
+            const perm = await capNotif.checkPermissions();
+            if (perm.display === 'granted') return true;
+          }
+          if (typeof capNotif.requestPermissions === 'function') {
+            const req = await capNotif.requestPermissions();
+            return req.display === 'granted';
+          }
+        } catch (_) {}
+        return false;
       }
 
-      function formatToKoreanAddressOrder(rawAddr) {
-        if (!rawAddr) return '';
-        const parts = rawAddr.split(',').map((s) => s.trim()).filter(Boolean);
-        let country = '';
-        let sido = '';
-        let sigungu = '';
-        let road = '';
-        let number = '';
-        for (const p of parts) {
-          if (/^\d{5}$/.test(p)) continue;
-          if (/^(대한민국|South Korea|Korea)$/i.test(p)) country = '대한민국';
-          else if (/(특별자치시|특별자치도|특별시|광역시|도)$/.test(p) && !sido) sido = p;
-          else if (/(시|군|구)$/.test(p) && !sigungu) sigungu = p;
-          else if (/(대로|로|길|번길)$/.test(p) && !road) road = p;
-          else if (/^\d+(-\d+)?$/.test(p) && !number) number = p;
-        }
-        const ordered = [country, sido, sigungu, road, number].filter(Boolean);
-        return ordered.length > 0 ? ordered.join(' ') : '';
+      async function syncLocalNotifications() {
+        const capNotif =
+          window.Capacitor &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.LocalNotifications
+            ? window.Capacitor.Plugins.LocalNotifications
+            : null;
+        if (!capNotif) return;
+
+        try {
+          if (typeof capNotif.getPending === 'function' && typeof capNotif.cancel === 'function') {
+            const pending = await capNotif.getPending();
+            if (pending && Array.isArray(pending.notifications) && pending.notifications.length > 0) {
+              await capNotif.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) });
+            }
+          }
+
+          const prevOn = isAlarmPrevDayEnabled();
+          const sameOn = isAlarmSameDayEnabled();
+          const beforeMin = getAlarmBeforeMinutes();
+          if (!prevOn && !sameOn && beforeMin === 0) return;
+
+          const allowed = await requestAlarmPermissionIfNeeded();
+          if (!allowed) return;
+
+          const now = Date.now();
+          const notifications = [];
+          let notifId = 1;
+
+          schedules.filter((s) => !s.completed && s.date).forEach((s) => {
+            const [y, m, d] = s.date.split('-').map(Number);
+            if (!y || !m || !d) return;
+
+            if (prevOn) {
+              const prevAt = new Date(y, m - 1, d - 1, 9, 0, 0);
+              if (prevAt.getTime() > now) {
+                notifications.push({
+                  id: notifId++,
+                  title: '내일 일정 알림',
+                  body: `${s.title} (${formatKoreanTime(s.time)})`,
+                  schedule: { at: prevAt },
+                });
+              }
+            }
+
+            if (sameOn) {
+              const sameAt = new Date(y, m - 1, d, 1, 0, 0);
+              if (sameAt.getTime() > now) {
+                notifications.push({
+                  id: notifId++,
+                  title: '오늘 일정 알림',
+                  body: `${s.title} (${formatKoreanTime(s.time)})`,
+                  schedule: { at: sameAt },
+                });
+              }
+            }
+
+            if (beforeMin > 0 && s.time) {
+              const [hh, mm] = s.time.split(':').map(Number);
+              if (Number.isFinite(hh) && Number.isFinite(mm)) {
+                const beforeAt = new Date(y, m - 1, d, hh, mm, 0);
+                beforeAt.setMinutes(beforeAt.getMinutes() - beforeMin);
+                if (beforeAt.getTime() > now) {
+                  notifications.push({
+                    id: notifId++,
+                    title: `${beforeMin}분 후 일정 알림`,
+                    body: `${s.title} (${formatKoreanTime(s.time)})`,
+                    schedule: { at: beforeAt },
+                  });
+                }
+              }
+            }
+          });
+
+          if (notifications.length > 0 && typeof capNotif.schedule === 'function') {
+            await capNotif.schedule({ notifications });
+          }
+        } catch (_) {}
       }
 
       function fetchCurrentLocationInfo() {
@@ -953,18 +1136,12 @@
           const resolveFromCoords = async (latitude, longitude) => {
             const mapUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
             try {
-              const controller = new AbortController();
-              const timer = setTimeout(() => controller.abort(), 5000);
               const res = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=ko`,
-                { headers: { Accept: 'application/json' }, signal: controller.signal }
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=ko`
               );
-              clearTimeout(timer);
               const data = await res.json();
-              resolve({
-                address: data.display_name || `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`,
-                mapUrl,
-              });
+              const address = data && data.display_name ? data.display_name : `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+              resolve({ address, mapUrl });
             } catch (_) {
               resolve({ address: `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`, mapUrl });
             }
@@ -986,7 +1163,6 @@
             navigator.geolocation.getCurrentPosition(
               (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
               (err) => {
-                // 고정밀 GPS 실패 시 네트워크/기지국 기반 위치로 1회 재시도
                 navigator.geolocation.getCurrentPosition(
                   (pos) => resolveFromCoords(pos.coords.latitude, pos.coords.longitude),
                   (err2) => resolve({ address: mapBrowserGeoError(err2 || err), mapUrl: '' }),
@@ -1026,9 +1202,7 @@
                   await resolveFromCoords(latitude, longitude);
                   return;
                 }
-              } catch (_) {
-                // 네이티브 플러그인 실패 시 브라우저 Geolocation으로 폴백
-              }
+              } catch (_) {}
               runBrowserFallback();
             })();
             return;
@@ -1044,8 +1218,13 @@
         selectedScheduleId = id;
         detailTitleInput.value = item.title || '';
         detailDateInput.value = item.date || '';
-        detailTimeInput.value = item.time || '';
-        detailRepeatInput.value = item.repeat || 'none';
+        const [rawH, rawM] = (item.time || '09:00').split(':');
+        const safeH = String(Number.isFinite(Number(rawH)) ? Math.min(23, Math.max(0, Number(rawH))) : 9).padStart(2, '0');
+        const roundedM = Number.isFinite(Number(rawM)) ? Math.min(50, Math.round(Number(rawM) / 10) * 10) : 0;
+        const safeM = String(roundedM === 60 ? 50 : roundedM).padStart(2, '0');
+        if (detailHourInput) detailHourInput.value = safeH;
+        if (detailMinuteInput) detailMinuteInput.value = safeM;
+        detailPlaceInput.value = item.place || '';
         detailMemoInput.value = item.memo || '';
         detailParticipantsInput.value = Array.isArray(item.participants) ? item.participants.join(', ') : '';
 
@@ -1053,19 +1232,20 @@
         const isInvalidAddr = !rawAddr || /^(위치 정보|위치 확인|위치 권한|위치 저장 꺼짐)/.test(rawAddr);
         detailLocationText.textContent = rawAddr || '위치 정보 없음';
 
+        // 등록 위치 지도 링크는 입력한 '장소(place)'가 아닌 '등록 위치(locationAddress / mapUrl)'만 조회
         if (item.mapUrl || !isInvalidAddr) {
           detailGoogleMapLink.href = item.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rawAddr)}`;
           detailGoogleMapLink.classList.remove('hidden');
 
           const koreanAddr = formatToKoreanAddressOrder(rawAddr);
           const coordMatch = item.mapUrl ? item.mapUrl.match(/q=([-\d.]+),([-\d.]+)/) : null;
-          if (koreanAddr) {
+          if (coordMatch) {
+            const [, lat, lng] = coordMatch;
+            detailKakaoMapLink.href = `https://map.kakao.com/link/map/${encodeURIComponent(koreanAddr || item.title || '등록 위치')},${lat},${lng}`;
+            detailNaverMapLink.href = `https://map.naver.com/p/search/${encodeURIComponent(`${lat},${lng}`)}`;
+          } else if (koreanAddr) {
             detailKakaoMapLink.href = `https://map.kakao.com/link/search/${encodeURIComponent(koreanAddr)}`;
             detailNaverMapLink.href = `https://map.naver.com/p/search/${encodeURIComponent(koreanAddr)}`;
-          } else if (coordMatch) {
-            const [, lat, lng] = coordMatch;
-            detailKakaoMapLink.href = `https://map.kakao.com/link/map/${encodeURIComponent(item.title || '위치')},${lat},${lng}`;
-            detailNaverMapLink.href = `https://map.naver.com/p/search/${encodeURIComponent(`${lat},${lng}`)}`;
           } else {
             detailKakaoMapLink.href = `https://map.kakao.com/link/search/${encodeURIComponent(rawAddr)}`;
             detailNaverMapLink.href = `https://map.naver.com/p/search/${encodeURIComponent(rawAddr)}`;
@@ -1076,6 +1256,10 @@
           detailGoogleMapLink.classList.add('hidden');
           detailKakaoMapLink.classList.add('hidden');
           detailNaverMapLink.classList.add('hidden');
+        }
+
+        if (detailGoogleCalLink) {
+          detailGoogleCalLink.href = buildGoogleCalendarUrl(item);
         }
 
         detailModal.classList.remove('hidden');
@@ -1105,19 +1289,6 @@
           e.stopPropagation();
           const willComplete = !item.completed;
           schedules = schedules.map((s) => (s.id === item.id ? { ...s, completed: willComplete } : s));
-          if (willComplete && item.repeat && item.repeat !== 'none') {
-            const nextDate = getNextRepeatDate(item.date, item.repeat);
-            if (nextDate) {
-              schedules.push({
-                ...item,
-                id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-                date: nextDate,
-                completed: false,
-                createdAt: Date.now(),
-              });
-              showToast(`반복 일정이 ${nextDate}로 자동 등록되었습니다.`);
-            }
-          }
           saveSchedules();
           render();
           renderSearch();
@@ -1143,13 +1314,6 @@
           titleRow.appendChild(ddayEl);
         }
 
-        if (item.repeat && item.repeat !== 'none') {
-          const repBadge = document.createElement('span');
-          repBadge.className = 'theme-accent-soft rounded-full px-1.5 py-0.5 text-[10px] font-bold';
-          repBadge.textContent = `🔁 ${REPEAT_LABELS[item.repeat] || item.repeat}`;
-          titleRow.appendChild(repBadge);
-        }
-
         if (showCompletedBadge && item.completed) {
           const doneBadge = document.createElement('span');
           doneBadge.className = 'rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
@@ -1160,6 +1324,7 @@
         const metaEl = document.createElement('p');
         metaEl.className = 'muted-text mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-medium';
         let metaText = `${formatKoreanDate(item.date)} · ${formatKoreanTime(item.time)}`;
+        if (item.place) metaText += ` · 🗺️ ${item.place}`;
         const hasValidLoc = item.locationAddress && !/^(위치 정보|위치 확인|위치 권한|위치 저장 꺼짐)/.test(item.locationAddress);
         const hasParticipants = Array.isArray(item.participants) && item.participants.length > 0;
         if (hasValidLoc) metaText += ' · 📍';
@@ -1210,7 +1375,8 @@
         const firstDay = new Date(calendarYear, calendarMonth, 1).getDay();
         const lastDate = new Date(calendarYear, calendarMonth + 1, 0).getDate();
         const todayStr = getTodayDateString();
-        const dateSet = new Set(schedules.filter((s) => !s.completed).map((s) => s.date));
+        const activeDateSet = new Set(schedules.filter((s) => !s.completed).map((s) => s.date));
+        const completedDateSet = new Set(schedules.filter((s) => s.completed).map((s) => s.date));
 
         for (let i = 0; i < firstDay; i++) {
           calendarGrid.appendChild(document.createElement('div'));
@@ -1222,7 +1388,8 @@
           const md = `${mm}-${dd}`;
           const isToday = dateStr === todayStr;
           const isSelected = dateStr === selectedDateStr;
-          const hasSchedule = dateSet.has(dateStr);
+          const hasActiveSchedule = activeDateSet.has(dateStr);
+          const hasCompletedOnly = !hasActiveSchedule && completedDateSet.has(dateStr);
           const dayOfWeek = (firstDay + d - 1) % 7;
           const holidayName = HOLIDAYS_YMD[dateStr] || HOLIDAYS_MD[md] || '';
           const anniv = anniversaries.find((a) => {
@@ -1256,16 +1423,17 @@
           else if (!isSelected && dayOfWeek === 6) num.classList.add('text-sky-500');
           btn.appendChild(num);
 
-          if (holidayName || anniv) {
-            const label = document.createElement('span');
-            label.className = `max-w-full truncate px-0.5 text-[8px] font-semibold ${isSelected ? 'text-white/90' : 'text-rose-500'}`;
-            label.textContent = holidayName || anniv.title;
-            btn.appendChild(label);
-          }
-
-          if (hasSchedule) {
+          if (hasActiveSchedule || hasCompletedOnly) {
             const dot = document.createElement('span');
-            dot.className = `mt-0.5 h-1.5 w-1.5 rounded-full ${isSelected ? 'bg-white' : 'theme-dot'}`;
+            if (isSelected) {
+              dot.className = hasActiveSchedule
+                ? 'mt-0.5 h-1.5 w-1.5 rounded-full bg-white'
+                : 'mt-0.5 h-1.5 w-1.5 rounded-full border border-white/80';
+            } else if (hasActiveSchedule) {
+              dot.className = 'mt-0.5 h-1.5 w-1.5 rounded-full theme-dot';
+            } else {
+              dot.className = 'mt-0.5 h-1.5 w-1.5 rounded-full border border-slate-400';
+            }
             btn.appendChild(dot);
           }
 
@@ -1281,6 +1449,28 @@
           });
           calendarGrid.appendChild(btn);
         }
+      }
+
+      function updateFilterButtons() {
+        filterButtons.forEach((btn) => {
+          const isActive = btn.dataset.filter === currentFilter;
+          btn.classList.toggle('accent-btn', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+          btn.classList.toggle('hover:bg-slate-100', !isActive);
+        });
+      }
+
+      function sortSchedules(list) {
+        return [...list].sort((a, b) => {
+          if (Boolean(a.completed) !== Boolean(b.completed)) {
+            return a.completed ? 1 : -1;
+          }
+          const aKey = `${a.date || '9999-99-99'} ${a.time || '23:59'}`;
+          const bKey = `${b.date || '9999-99-99'} ${b.time || '23:59'}`;
+          if (aKey !== bKey) return aKey.localeCompare(bKey);
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
       }
 
       function render() {
@@ -1300,7 +1490,27 @@
         dateFilterChip.classList.toggle('flex', Boolean(selectedDateStr));
         if (selectedDateStr) {
           const lunarText = formatLunarDate(selectedDateStr);
-          dateFilterChipText.textContent = `📅 ${formatKoreanDate(selectedDateStr)}${lunarText ? ` (${lunarText})` : ''} 필터 중`;
+          const [sy, sm, sd] = selectedDateStr.split('-').map(Number);
+          const smd = selectedDateStr.slice(5);
+          const sdd = selectedDateStr.slice(8);
+          const sDow = new Date(sy, sm - 1, sd).getDay();
+          const selHoliday = HOLIDAYS_YMD[selectedDateStr] || HOLIDAYS_MD[smd] || '';
+          const selAnniv = anniversaries.find((a) => {
+            if (!a.date) return false;
+            const repeat = a.repeat || 'yearly';
+            if (repeat === 'none') return a.date === selectedDateStr;
+            if (repeat === 'daily') return selectedDateStr >= a.date;
+            if (repeat === 'weekly') {
+              if (selectedDateStr < a.date) return false;
+              const [ay, am, ad] = a.date.split('-').map(Number);
+              return sDow === new Date(ay, am - 1, ad).getDay();
+            }
+            if (repeat === 'monthly') return selectedDateStr >= a.date && a.date.slice(8) === sdd;
+            return selectedDateStr >= a.date && a.date.slice(5) === smd;
+          });
+          const specialName = selHoliday || (selAnniv ? selAnniv.title : '');
+          const extra = [specialName, lunarText].filter(Boolean).join(' · ');
+          dateFilterChipText.textContent = `📅 ${formatKoreanDate(selectedDateStr)}${extra ? ` (${extra})` : ''} 필터 중`;
         }
 
         completedActionsBar.classList.toggle('hidden', !(currentFilter === 'completed' && completedCount > 0));
@@ -1333,7 +1543,7 @@
           if (st === 'active' && item.completed) return false;
           if (st === 'completed' && !item.completed) return false;
           if (kw) {
-            const hay = `${item.title || ''} ${item.memo || ''} ${(item.participants || []).join(' ')}`.toLowerCase();
+            const hay = `${item.title || ''} ${item.place || ''} ${item.memo || ''} ${(item.participants || []).join(' ')}`.toLowerCase();
             if (!hay.includes(kw)) return false;
           }
           return true;
@@ -1363,7 +1573,7 @@
           btns.className = 'flex shrink-0 gap-1';
           const editBtn = document.createElement('button');
           editBtn.type = 'button';
-          editBtn.className = 'rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700';
+          editBtn.className = 'anniv-edit-btn soft-btn rounded-lg px-2 py-0.5 text-[11px] font-bold transition';
           editBtn.textContent = '수정';
           editBtn.addEventListener('click', () => {
             editingAnniversaryId = a.id;
@@ -1390,12 +1600,28 @@
       }
 
       // 이벤트 바인딩
+      if (headerAddBtn) {
+        headerAddBtn.addEventListener('click', () => {
+          if (!mainView.classList.contains('hidden')) {
+            setFormOpen(!isFormOpen);
+          } else {
+            mainView.classList.remove('hidden');
+            searchView.classList.add('hidden');
+            openSearchBtn.textContent = '🔍 전체 조회';
+            setFormOpen(true);
+          }
+        });
+      }
+      if (closeFormCardBtn) {
+        closeFormCardBtn.addEventListener('click', () => setFormOpen(false));
+      }
+
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const title = titleInput.value.trim();
         const date = dateInput.value;
         const time = `${hourInput.value}:${minuteInput.value}`;
-        const repeat = repeatInput.value;
+        const place = placeInput ? placeInput.value.trim() : '';
         const memo = memoInput.value.trim();
         if (!title) { showError('일정 제목을 입력해 주세요.'); return; }
         if (!date) { showError('날짜를 선택해 주세요.'); return; }
@@ -1408,7 +1634,7 @@
           title,
           date,
           time,
-          repeat,
+          place,
           memo,
           completed: false,
           createdAt: Date.now(),
@@ -1422,9 +1648,9 @@
         renderSearch();
         renderCalendar();
         titleInput.value = '';
+        if (placeInput) placeInput.value = '';
         memoInput.value = '';
-        repeatInput.value = 'none';
-        titleInput.focus();
+        setFormOpen(false);
         showToast('일정이 추가되었습니다.');
 
         if (useLocation) {
@@ -1514,12 +1740,15 @@
       saveDetailBtn.addEventListener('click', () => {
         if (!selectedScheduleId) return;
         const participants = detailParticipantsInput.value.split(',').map((s) => s.trim()).filter(Boolean);
+        const updatedTime = (detailHourInput && detailMinuteInput)
+          ? `${detailHourInput.value}:${detailMinuteInput.value}`
+          : '09:00';
         schedules = schedules.map((s) => (s.id === selectedScheduleId ? {
           ...s,
           title: detailTitleInput.value.trim() || s.title,
           date: detailDateInput.value || s.date,
-          time: detailTimeInput.value || s.time,
-          repeat: detailRepeatInput.value,
+          time: updatedTime,
+          place: detailPlaceInput ? detailPlaceInput.value.trim() : (s.place || ''),
           memo: detailMemoInput.value.trim(),
           participants,
         } : s));
@@ -1550,6 +1779,31 @@
       });
 
       closeDetailModalBtn.addEventListener('click', closeDetailModal);
+
+      if (detailPlaceKakaoBtn) {
+        detailPlaceKakaoBtn.addEventListener('click', () => {
+          const query = detailPlaceInput.value.trim();
+          if (!query) {
+            showToast('검색할 장소를 입력해 주세요.');
+            detailPlaceInput.focus();
+            return;
+          }
+          window.open(`https://map.kakao.com/link/search/${encodeURIComponent(query)}`, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      if (detailPlaceNaverBtn) {
+        detailPlaceNaverBtn.addEventListener('click', () => {
+          const query = detailPlaceInput.value.trim();
+          if (!query) {
+            showToast('검색할 장소를 입력해 주세요.');
+            detailPlaceInput.focus();
+            return;
+          }
+          window.open(`https://map.naver.com/p/search/${encodeURIComponent(query)}`, '_blank', 'noopener,noreferrer');
+        });
+      }
+
       openSettingsBtn.addEventListener('click', () => {
         initThemeButtons();
         settingsModal.classList.remove('hidden');
@@ -1591,35 +1845,65 @@
         });
       }
 
-      openAnniversaryBtn.addEventListener('click', () => {
-        renderAnniversaries();
-        anniversaryModal.classList.remove('hidden');
-        anniversaryModal.classList.add('flex');
-      });
-      closeAnniversaryModalBtn.addEventListener('click', () => {
-        anniversaryModal.classList.add('hidden');
-        anniversaryModal.classList.remove('flex');
-      });
-      anniversaryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const date = anniversaryDateInput.value;
-        const repeat = anniversaryRepeatInput ? anniversaryRepeatInput.value : 'yearly';
-        const title = anniversaryTitleInput.value.trim();
-        if (!date || !title) return;
-        if (editingAnniversaryId) {
-          anniversaries = anniversaries.map((a) => (a.id === editingAnniversaryId ? { ...a, date, repeat, title } : a));
+      if (alarmBeforeMinutesSelect) {
+        alarmBeforeMinutesSelect.addEventListener('change', async () => {
+          const mins = Number(alarmBeforeMinutesSelect.value) || 0;
+          if (mins > 0) await requestAlarmPermissionIfNeeded();
+          try { localStorage.setItem(ALARM_BEFORE_MIN_KEY, String(mins)); } catch (_) {}
+          syncLocalNotifications();
+          showToast(mins > 0 ? `일정 ${mins}분 전 알림으로 설정되었습니다.` : '일정 시간 전 알림이 꺼졌습니다.');
+        });
+      }
+
+      if (openAnniversaryBtn) {
+        openAnniversaryBtn.addEventListener('click', () => {
+          renderAnniversaries();
+          anniversaryModal.classList.remove('hidden');
+          anniversaryModal.classList.add('flex');
+        });
+      }
+
+      if (closeAnniversaryModalBtn) {
+        closeAnniversaryModalBtn.addEventListener('click', () => {
+          anniversaryModal.classList.add('hidden');
+          anniversaryModal.classList.remove('flex');
           editingAnniversaryId = null;
           anniversarySubmitBtn.textContent = '추가';
-        } else {
-          anniversaries.push({ id: `${Date.now()}`, date, repeat, title });
-        }
-        saveAnniversaries();
-        anniversaryDateInput.value = '';
-        if (anniversaryRepeatInput) anniversaryRepeatInput.value = 'yearly';
-        anniversaryTitleInput.value = '';
-        renderAnniversaries();
-        renderCalendar();
-      });
+        });
+      }
+
+      if (anniversaryForm) {
+        anniversaryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const date = anniversaryDateInput.value;
+          const repeat = anniversaryRepeatInput ? anniversaryRepeatInput.value : 'yearly';
+          const title = anniversaryTitleInput.value.trim();
+          if (!date || !title) {
+            showToast('날짜와 기념일 이름을 입력해 주세요.');
+            return;
+          }
+          if (editingAnniversaryId) {
+            anniversaries = anniversaries.map((a) =>
+              a.id === editingAnniversaryId ? { ...a, date, repeat, title } : a
+            );
+            editingAnniversaryId = null;
+            anniversarySubmitBtn.textContent = '추가';
+          } else {
+            anniversaries.push({
+              id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              date,
+              repeat,
+              title,
+            });
+          }
+          saveAnniversaries();
+          anniversaryDateInput.value = '';
+          if (anniversaryRepeatInput) anniversaryRepeatInput.value = 'yearly';
+          anniversaryTitleInput.value = '';
+          renderAnniversaries();
+          renderCalendar();
+        });
+      }
 
       exportBackupBtn.addEventListener('click', () => {
         const data = { version: APP_VERSION, schedules, anniversaries, theme: document.body.getAttribute('data-theme') || 'indigo' };
@@ -1726,6 +2010,7 @@
       const sameAlarmOn = isAlarmSameDayEnabled();
       if (alarmSameDayToggle) alarmSameDayToggle.checked = sameAlarmOn;
       if (alarmSameDayLabel) alarmSameDayLabel.textContent = sameAlarmOn ? '켜짐' : '꺼짐';
+      if (alarmBeforeMinutesSelect) alarmBeforeMinutesSelect.value = String(getAlarmBeforeMinutes());
       initTimeSelects();
       dateInput.value = getTodayDateString();
       schedules = loadSchedules();
